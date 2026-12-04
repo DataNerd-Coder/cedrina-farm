@@ -7,6 +7,7 @@ import { JarTile } from '../components/Cards'
 import { Button, Container, Crumb, EmptyState, IconButton, Input, Notice, OptionCard, QtyStepper, Select, Textarea } from '../components/ui'
 import { bag as copy, order as orderCopy } from '../content'
 import { post } from '../lib/api'
+import { localOrder, localPromo } from '../lib/local-api'
 import { PROMOS } from '../lib/pricing'
 import { useStore } from '../lib/store'
 import { useTitle } from '../lib/title'
@@ -38,7 +39,7 @@ export function Bag() {
 
   const applyPromo = async () => {
     setPromoState({ s: 'loading' })
-    const r = await post<{ code: string }>('/api/promo', { code })
+    const r = await post<{ code: string }>('/api/promo', { code }, () => localPromo({ code }))
     if (r.ok) {
       setPromo(r.data.code)
       setCode('')
@@ -50,7 +51,9 @@ export function Bag() {
     e.preventDefault()
     setSending(true)
     setFormError('')
-    const r = await post<{ reference: string; total: number }>('/api/order', { items: lines, shipping, promo, contact })
+    const r = await post<{ reference: string; total: number }>('/api/order', { items: lines, shipping, promo, contact }, () =>
+      localOrder({ items: lines, shipping, promo, contact }),
+    )
     setSending(false)
     if (!r.ok) {
       flushSync(() => {

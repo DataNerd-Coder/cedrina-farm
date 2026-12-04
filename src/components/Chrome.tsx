@@ -5,6 +5,7 @@ import { Link, NavLink, useLocation } from 'react-router'
 
 import { bag as bagCopy, brand, currencies, footer, img, nav } from '../content'
 import { post } from '../lib/api'
+import { localSubscribe } from '../lib/local-api'
 import { cx } from '../lib/cx'
 import { useFocusTrap } from '../lib/focus'
 import { useStore } from '../lib/store'
@@ -244,7 +245,7 @@ export function Newsletter() {
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setState({ s: 'loading' })
-    const r = await post('/api/subscribe', { email })
+    const r = await post('/api/subscribe', { email }, () => localSubscribe({ email }))
     setState(r.ok ? { s: 'done' } : { s: 'error', msg: r.error })
   }
   if (state.s === 'done')
