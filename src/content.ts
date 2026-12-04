@@ -3,7 +3,7 @@
 
 /** All imagery routes through this one helper. Swap the files in
  *  public/images (same names) for real photography, or point IMAGE_BASE at a CDN. */
-const IMAGE_BASE = '/images'
+const IMAGE_BASE = `${import.meta.env.BASE_URL}images`
 export const img = (name: string) => `${IMAGE_BASE}/${name}.webp`
 
 export const brand = {

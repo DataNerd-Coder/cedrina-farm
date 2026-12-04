@@ -6,7 +6,14 @@ maroon hillside, with a ring of curved serif type behind them. Below it: the
 farm's statement, bestsellers, shop shelves, the farm story, recipes and
 promises.
 
-Screens:
+Live site: **https://datanerd-coder.github.io/cedrina-farm/** (GitHub Pages,
+published from the `gh-pages` branch). To update it, run `bun run build:pages`
+and push the contents of `dist/client` to `gh-pages`.
+
+GitHub Pages serves static files only, so the Worker's `/api/*` routes are not
+available there: stock badges show their error state and checkout cannot reach
+the order endpoint. Run the app with `bun run dev` (or deploy it to Freebuff
+Sites) for the full shop.
 
 - `/`: hero carousel (click a jar, arrow keys or swipe; it auto-advances and pauses on hover or focus)
 - `/shop`: catalogue with shelf filters, search and sort (all in the URL), live stock badges

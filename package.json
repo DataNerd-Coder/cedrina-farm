@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build && node scripts/postbuild.mjs",
+    "build:pages": "vite build --base=/cedrina-farm/ && node scripts/postbuild.mjs && cp dist/client/index.html dist/client/404.html",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
